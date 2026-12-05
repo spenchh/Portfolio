@@ -195,6 +195,21 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 
 @media (max-width: 520px) { .quiet-index { font-size: clamp(.5rem, 2.6vw, .85rem); letter-spacing: -.02em; } }
 
+/* Work: clear project boundaries, with just a title and short description */
+.bracket-link { font-family: var(--mono); font-weight: 400; font-variant-ligatures: none; letter-spacing: -.025em; }
+.work-page .page-heading { padding-bottom: 1.5rem; }
+.work-page .project-list { gap: 0; }
+.work-page .project-list > li { padding-block: clamp(2.75rem, 5vw, 3.5rem); }
+.work-page .project-list > li + li { border-top: 1px solid #dce1d8; }
+.work-entry { text-align: center; }
+.work-context { margin: 0 0 .65rem; color: var(--muted); font: .7rem/1.7 var(--mono); letter-spacing: .06em; }
+.work-entry h2 { font: 500 clamp(1rem, 1.8vw, 1.2rem)/1.7 var(--mono); letter-spacing: -.025em; }
+.work-entry h2 a { display: inline-block; padding: .2rem .4rem; }
+.work-entry h2 a:hover { text-decoration: underline; }
+.work-description { margin: .65rem auto 0; max-width: 43rem; font: 1.15rem/1.75 var(--serif); color: #62695e; }
+.work-page .reading { padding-bottom: 4rem; }
+@media (max-width: 520px) { .work-description { font-size: 1.05rem; } }
+
 /* A linked mission preview keeps the public NASA context close to the project */
 .mission-context { max-width: 54rem; margin: 0 auto 2rem; }
 .mission-preview { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; border: 1px solid #dce1d8; text-align: left; }
