@@ -194,3 +194,21 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 }
 
 @media (max-width: 520px) { .quiet-index { font-size: clamp(.5rem, 2.6vw, .85rem); letter-spacing: -.02em; } }
+
+/* A linked mission preview keeps the public NASA context close to the project */
+.mission-context { max-width: 54rem; margin: 0 auto 2rem; }
+.mission-preview { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; border: 1px solid #dce1d8; text-align: left; }
+.mission-preview > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.mission-preview-body { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.mission-preview-site, .mission-preview-cta, .mission-credit { font-family: var(--mono); font-size: .7rem; line-height: 1.8; }
+.mission-preview-site { display: block; margin-bottom: 1rem; color: var(--muted); }
+.mission-preview h2 { font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
+.mission-preview p { margin-top: .75rem; font-size: 1.15rem; line-height: 1.65; color: #62695e; }
+.mission-preview-cta { display: inline-block; margin-top: 1.25rem; color: var(--accent); }
+.mission-preview:hover { border-color: var(--accent); }
+.mission-preview:hover .mission-preview-cta { text-decoration: underline; }
+.mission-credit { margin-top: .6rem; color: var(--muted); font-size: .65rem; }
+@media (max-width: 620px) {
+  .mission-preview { grid-template-columns: 1fr; }
+  .mission-preview-body { padding: 1.5rem; }
+}
