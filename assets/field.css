@@ -101,7 +101,7 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 .name { animation: name-fade 1s ease-out both; }
 @keyframes name-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .home-intro { margin: 1.5rem auto 0; font-size: clamp(1.15rem, 2vw, 1.65rem); color: #5c6558; }
-.home-intro a { white-space: nowrap; }
+.home-intro a { white-space: nowrap; text-decoration: underline; }
 .home-role { display: inline-flex; align-items: center; gap: 1rem; margin-top: 3rem; font: .8rem/1.8 var(--mono); }
 .home-role img { width: 2.3rem; height: 2.3rem; object-fit: contain; }
 .home-contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 2.25rem; margin-top: 3rem; font: .8rem/1.8 var(--mono); }
