@@ -153,3 +153,8 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 }
 @media (max-height: 520px) { .snap { min-height: 34rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .snapping { scroll-snap-type: none; } .name { animation: none; } }
+
+/* Bracketed actions share the coding typeface */
+.technical-cta { display: inline-block; font: 400 clamp(.85rem, 1.4vw, 1rem)/1.8 var(--mono); color: var(--accent); padding: .5rem; }
+.technical-cta:hover { text-decoration: underline; }
+.feature-link { font: 400 1rem/1.8 var(--mono); }
