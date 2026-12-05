@@ -165,7 +165,7 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 .guide-header nav, .guide-footer nav, .inline-links { justify-content: center; }
 .guide-footer { flex-direction: column; align-items: center; gap: 1rem; }
 .degree-lockup { justify-content: center; margin-inline: auto; }
-.degrees { text-align: center; }
+.degrees { text-align: left; }
 .course-list { justify-items: center; }
 .project-row-top { flex-direction: column; align-items: center; justify-content: center; gap: .3rem; }
 .project-kind { text-align: center; }
