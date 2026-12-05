@@ -26,3 +26,22 @@
     dialog.showModal();
   }));
 })();
+
+// The rail follows the section in view and keeps keyboard navigation in sync
+(() => {
+  const links = [...document.querySelectorAll('.rail a, .home .guide-header nav a[href^="#"]')];
+  const sections = [...document.querySelectorAll('.home .snap')];
+  if (!sections.length) return;
+  const railFill = document.getElementById('rail-fill');
+  const update = () => {
+    const center = innerHeight / 2;
+    const active = sections.reduce((best, section) => Math.abs(section.getBoundingClientRect().top + section.offsetHeight / 2 - center) < Math.abs(best.getBoundingClientRect().top + best.offsetHeight / 2 - center) ? section : best);
+    links.forEach(link => link.setAttribute('aria-current', String(link.hash === '#' + active.id)));
+    const travel = document.documentElement.scrollHeight - innerHeight;
+    if (railFill) railFill.style.transform = `scaleY(${travel > 0 ? Math.min(1, Math.max(0, scrollY / travel)) : 0})`;
+  };
+  let pending = false;
+  addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(() => { update(); pending = false; }); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
