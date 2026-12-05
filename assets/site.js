@@ -103,28 +103,9 @@
   }, { passive: true });
   onScroll();
 
-  /* ---------- name: split to characters, spring each up ---------- */
+  /* ---------- name: soft whole-title fade ---------- */
   var name = document.querySelector('.name');
-  if (name) {
-    var d = 0;
-    Array.prototype.forEach.call(name.querySelectorAll('.ln > span'), function (line) {
-      var text = line.textContent;
-      line.textContent = '';
-      for (var c = 0; c < text.length; c++) {
-        var ch = document.createElement('span');
-        ch.className = 'ch';
-        ch.textContent = text[c];
-        ch.style.transitionDelay = (d * 42) + 'ms';
-        line.appendChild(ch);
-        d++;
-      }
-      d += 1;
-    });
-    if (reduce) name.classList.add('go');
-    else requestAnimationFrame(function () {
-      requestAnimationFrame(function () { name.classList.add('go'); });
-    });
-  }
+  if (name) name.classList.add('name-ready');
 
   /* ---------- rotating display word ----------
      The container is width-locked to the widest phrase so the band never
@@ -363,3 +344,4 @@
   }
 
 })();
+

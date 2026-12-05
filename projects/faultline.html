@@ -1,45 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10GbE Market-Data Datapath / Spencer Kogoma</title>
-<meta name="description" content="SystemVerilog 10GbE market-data datapath targeting UltraScale+: packet capture, quote decoding, and hardware pipeline development.">
-<meta name="author" content="Spencer Kogoma">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="10GbE Market-Data Datapath">
-<meta property="og:description" content="SystemVerilog 10GbE market-data datapath targeting UltraScale+: packet capture, quote decoding, and hardware pipeline development.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261024">
-</head>
-<body>
-<div class="bar" aria-hidden="true"><span id="bar"></span></div>
-<header class="head" id="head"><div class="shell head-in">
-  <a href="../index.html" class="mark">SPENCER KOGOMA <i>/ SK</i></a>
-  <nav aria-label="Sections"><a href="../index.html#home">Home</a><a href="../work.html">Work</a><a href="../current.html">Current</a></nav>
-</div></header>
-<main>
-<section class="ph"><div class="shell">
-  <a class="back" href="../work.html">&larr; All work</a>
-  <span class="label">SystemVerilog / UltraScale+ / In development</span>
-  <h1>10GbE Market-Data<br>Datapath</h1>
-  <p class="sub">Building the hardware path from Ethernet packets to quote processing
-  and simulated order decisions.</p>
-  <div class="ph-cta"><a class="gh" href="https://github.com/spenchh/10GbE-FPGA-Datapath" target="_blank" rel="noopener noreferrer">View project on GitHub &nearr;</a></div>
-  <figure class="project-visual lead-visual"><a href="../assets/projects/faultline.svg?v=20261124" data-image-viewer><img src="../assets/projects/faultline.svg?v=20261124" alt="10GbE datapath: packet capture and readback tested in simulation; parsing, quote state, and risk checks planned." width="960" height="600"></a><figcaption>Current blocks and planned integration.</figcaption></figure>
-</div></section>
-<section class="sec sec-flush"><div class="shell"><div class="prose">
-  <h2>From capture to decisions</h2>
-  <p>Frame capture and readback work in directed RTL simulation. A standalone quote
-  decoder and FIFO support the next stages: Ethernet/UDP parsing, per-symbol quote
-  state, and risk-gated simulated order intents.</p>
-  <p>Next: Ethernet bring-up, pipeline integration, and throughput and latency
-  measurements. 10GbE line rate remains the target.</p>
-</div></div></section>
-<div class="shell"><div class="pager"><a class="back" href="../work.html">&larr; All work</a><a class="out" href="https://github.com/spenchh/10GbE-FPGA-Datapath" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></div></div>
-</main>
-<script src="../assets/site.js?v=20261024"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>10GbE market-data datapath / Spencer Kogoma</title><meta name="description" content="Building a hardware path from Ethernet packets to quote processing and simulated order decisions."><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Code+Pro:wght@400;500;600&display=swap"><link rel="stylesheet" href="../assets/field.css?v=20261205"></head>
+<body class="editorial"><a class="skip-link" href="#content">Skip to content</a><header class="guide-header"><a class="signature" href="../index.html">Spencer Kogoma <span>/ SK</span></a><nav aria-label="Main"><a href="../index.html">Home</a><a href="../work.html" aria-current="page">Work</a><a href="../current.html">Current</a><a href="../background.html">Background</a></nav></header>
+<main id="content" class="reading project-reading"><header class="page-heading"><a class="back-link" href="../work.html">All work</a><p class="eyebrow">SystemVerilog / Networking</p><h1>10GbE market-data datapath</h1><p class="lede">Building a hardware path from Ethernet packets to quote processing and simulated order decisions.</p></header><dl class="project-facts"><div><dt>Platform</dt><dd>UltraScale+ / VCU118</dd></div><div><dt>RTL</dt><dd>SystemVerilog</dd></div><div><dt>Verification</dt><dd>cocotb · Verilator</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl><div class="project-links"><a href="https://github.com/spenchh/10GbE-FPGA-Datapath">Source on GitHub</a></div><section class="note-section"><h2>Implemented</h2><p>A 64-bit AXI4-Stream capture block buffers a frame and reads it back for inspection. Directed tests check readback, partial beats, and rearming.</p><p>A separate decoder extracts a 248-bit synthetic quote payload into symbol, sequence, prices, sizes, and timestamp. It rejects unsupported message types, zero sizes, and crossed quotes. A parameterized FIFO has cocotb tests for ordering and boundary behavior.</p></section><section class="note-section"><h2>Next</h2><p>Build a C++ reference model for one symbol and one price factor. Replay quotes through RTL, update quote state, and emit a simulated order using a simple buy/sell rule. Compare the outputs, then measure and reduce latency while meeting timing.</p><p>Nasdaq ITCH support and a connected, line-rate Ethernet-to-order path remain integration goals.</p></section><details class="quiet-details"><summary>Design decisions</summary><div><p><strong>Capture, then inspect.</strong> Buffering makes frame contents and valid bytes easy to inspect. The current block separates capture and readback, so continuous back-to-back traffic needs further buffering or a streaming architecture.</p><p><strong>Synthetic quotes first.</strong> A fixed payload keeps field extraction and validation testable while the feed decoder and quote-state stages are developed.</p></div></details><nav class="project-next" aria-label="Next project"><span>Next project</span><a href="power-telemetry.html">Server power telemetry</a></nav></main>
+<footer class="guide-footer"><span>Spencer Kogoma</span><nav aria-label="Contact"><a href="mailto:kogomaspencer@gmail.com">Email</a><a href="https://github.com/spenchh">GitHub</a><a href="https://www.linkedin.com/in/spencerkogoma">LinkedIn</a></nav></footer><script src="../assets/field.js?v=20261205" defer></script></body></html>

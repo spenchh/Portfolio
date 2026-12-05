@@ -1299,3 +1299,4 @@ body:has(.image-dialog[open]){overflow:hidden}
 .camera-gallery .project-visual:first-child{grid-column:1/-1;max-width:46rem;justify-self:center;width:100%}
 .camera-gallery img{max-height:34rem;object-fit:contain;background:#f5f6f7}
 @media(max-width:40rem){.camera-gallery{grid-template-columns:1fr}.camera-gallery .project-visual:first-child{grid-column:auto}}
+
