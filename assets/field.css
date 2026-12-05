@@ -107,7 +107,8 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 .home-contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 2.25rem; margin-top: 3rem; font: .8rem/1.8 var(--mono); }
 .technical-stack { display: grid; gap: 1.25rem; font-size: clamp(1.25rem, 2.5vw, 1.65rem); }
 .technical-stack p + p { margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.35rem); }
-.quiet-index { display: grid; gap: 1.8rem; font: 1.2rem/1.5 var(--mono); }
+.quiet-index { display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: clamp(.4rem, 2vw, 2.5rem); font: clamp(.65rem, 1.5vw, 1.2rem)/1.5 var(--mono); }
+.quiet-index a { white-space: nowrap; }
 .rail { position: fixed; z-index: 30; right: clamp(.6rem, 2.6vw, 2.4rem); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1.2rem; font-family: var(--mono); }
 .rail-track { position: absolute; right: .575rem; top: .35rem; bottom: .35rem; width: 1px; background: #d6dbd2; }
 .rail-fill { position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; }
@@ -178,9 +179,9 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 }
 
 /* Brackets identify links; static headings stay quiet */
-.home h1.name { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4.5vw, 3.2rem); letter-spacing: -.02em; }
-.name-bracket { color: #969c90; font-weight: 400; }
-.signature { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .01em; }
+.home h1.name { font-family: var(--mono); font-weight: 400; font-size: clamp(2rem, 5.6vw, 4.5rem); letter-spacing: -.045em; color: #000; white-space: nowrap; }
+.name-bracket { color: #000; font-weight: inherit; }
+.signature { font-family: var(--mono); font-size: 1.05rem; letter-spacing: -.025em; color: #000; }
 .note-section h2 { font-size: 1.05rem; }
 .note-section h2 a { font: inherit; }
 .roles dt { font: 400 1rem/1.8 var(--mono); }
@@ -188,6 +189,8 @@ figcaption { padding: .9rem 0 0; font-size: .73rem; line-height: 1.85; color: va
 .roles dd { margin-top: .75rem; }
 .project-row h2 { font-size: clamp(.85rem, 1.6vw, 1.05rem); }
 @media (max-width: 520px) {
-  .home h1.name { font-size: clamp(1.45rem, 6vw, 1.9rem); }
-  .signature { font-size: 1.1rem; }
+  .home h1.name { font-size: clamp(1.1rem, 5.7vw, 1.9rem); }
+  .signature { font-size: .95rem; }
 }
+
+@media (max-width: 520px) { .quiet-index { font-size: clamp(.5rem, 2.6vw, .85rem); letter-spacing: -.02em; } }
